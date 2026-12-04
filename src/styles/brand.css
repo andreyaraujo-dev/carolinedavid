@@ -1,0 +1,73 @@
+/* Utilitários da identidade visual de Caroline David */
+
+@layer components {
+  /* Tipografia de display: títulos grandes, números, rótulos de área */
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.92;
+  }
+
+  /* Largura padrão do conteúdo */
+  .wrap {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 3rem;
+    }
+  }
+}
+
+@layer utilities {
+  /* Faixa com texto rolando infinitamente */
+  .marquee-track {
+    display: flex;
+    gap: 1.75rem;
+    white-space: nowrap;
+    width: max-content;
+    animation: brand-marquee 26s linear infinite;
+  }
+
+  @keyframes brand-marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Zoom lento na imagem principal quando o card recebe hover */
+  .card-zoom {
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .group:hover .card-zoom {
+    transform: scale(1.05);
+  }
+
+  /* Imagem sobreposta que endireita no hover */
+  .card-float {
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .group:hover .card-float {
+    transform: rotate(0deg) translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .card-zoom,
+  .card-float {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

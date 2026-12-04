@@ -8,7 +8,7 @@ Landing page e portfólio profissional para apresentação de serviços, abordag
 
 ## Visão geral
 
-A página apresenta a profissional, serviços, abordagem, portfólio e contato. A navegação é feita por seções da própria landing page, com animações de rolagem e imagens de projetos.
+A página apresenta a profissional, as identidades visuais criadas por ela, o trabalho de social media agrupado por área de atuação, serviços, abordagem e contato. Cada projeto abre um modal com a galeria completa de peças, e as identidades visuais têm página de case própria em `/case/:id`.
 
 ## Stack
 
@@ -32,13 +32,28 @@ Abra a URL exibida pelo Vite. Para gerar a versão de produção:
 npm run build
 ```
 
+## Identidade visual
+
+Paleta e tipografia ficam em [`src/styles/fonts.css`](src/styles/fonts.css) e são expostas ao Tailwind em [`src/styles/theme.css`](src/styles/theme.css).
+
+| Token | Cor |
+| --- | --- |
+| `brand-magenta` | `#CD0B6A` |
+| `brand-lime` | `#DBE585` |
+| `brand-orange` | `#EF512C` |
+| `brand-pink` | `#F3C1DA` |
+| `brand-ink` | `#140A10` |
+| `brand-paper` | `#FFFCF4` |
+
+Tipografia: **Mograph** para display e **Space Grotesk** para texto. A Mograph não está no Google Fonts — enquanto o arquivo da fonte não for adicionado, a substituta é a Gabarito. Veja as instruções no topo de `src/styles/fonts.css`.
+
 ## Conteúdo da página
 
-- Hero e apresentação profissional.
-- Serviços oferecidos.
-- Abordagem de trabalho.
-- Portfólio com projetos de Clínica Viva, Doutor Lentes e Lívia Meneses.
-- Contato por Instagram e e-mail.
+- Hero com apresentação e foto.
+- Faixa rolante com as áreas de atuação.
+- Identidades visuais: Aurea Acessórios, Dociê Confeitaria e noma café — cada uma com página de case (desafio, solução, paleta e aplicações).
+- Social media agrupado por área: *Saúde e cuidado* (Viva Centro Optométrico, Doutor Lentes, Livia Meneses) e *Comunidade e eventos* (Acamp's).
+- Serviços, abordagem e contato.
 
 Veja o guia em [`docs/USAGE.md`](docs/USAGE.md).
 

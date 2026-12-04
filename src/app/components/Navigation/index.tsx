@@ -1,95 +1,94 @@
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+import { useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
 
 const NAV_ITEMS = [
-  { id: "sobre", label: "Sobre" },
-  { id: "servicos", label: "Serviços" },
-  { id: "portfolio", label: "Portfolio" },
-  { id: "contato", label: "Contato" },
+  { id: 'trabalhos', label: 'Trabalhos' },
+  { id: 'social', label: 'Social media' },
+  { id: 'sobre', label: 'Sobre' },
 ];
 
 export function Navigation() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
 
-  const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-    setMobileMenuOpen(false);
+  const go = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    setOpen(false);
   };
 
   return (
-    <motion.nav
-      className="fixed top-0 w-full bg-brand-cream/95 backdrop-blur-sm z-50 border-b border-brand-taupe/20"
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <div className="flex items-center gap-2">
-            <img src="/icon.png" alt="Caroline David" className="h-8 w-auto" />
-            <span className="font-light text-xl text-brand-sage tracking-wide" style={{ fontFamily: "var(--font-heading)" }}>
-              Caroline David
-            </span>
-          </div>
+    <header className="sticky top-0 z-40 border-b-2 border-brand-ink bg-brand-paper">
+      <nav className="wrap flex items-center justify-between gap-5 py-4" aria-label="Principal">
+        <a href="#topo" className="shrink-0" aria-label="Caroline David, início">
+          <img
+            src="/brand/logo-horizontal.png"
+            alt="Caroline David, designer"
+            className="h-7 w-auto md:h-[34px]"
+          />
+        </a>
 
-          <div className="hidden md:flex gap-8">
-            {NAV_ITEMS.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className="text-brand-text-muted hover:text-brand-taupe transition-colors text-sm tracking-wide"
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-
-          <button
-            className="md:hidden text-brand-text-muted"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-expanded={mobileMenuOpen}
-            aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
-          >
-            <motion.div
-              initial={false}
-              animate={{ rotate: mobileMenuOpen ? 90 : 0 }}
-              transition={{ duration: 0.2 }}
+        <div className="hidden items-center gap-7 md:flex">
+          {NAV_ITEMS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => go(item.id)}
+              className="text-[15px] font-medium text-brand-ink transition-colors hover:text-brand-magenta"
             >
-              {mobileMenuOpen ? <X /> : <Menu />}
-            </motion.div>
+              {item.label}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => go('contato')}
+            className="min-h-11 rounded-full bg-brand-magenta px-6 text-[15px] font-bold text-brand-paper transition-transform duration-300 hover:-translate-y-0.5"
+          >
+            Vamos conversar
           </button>
         </div>
-      </div>
+
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+          className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-brand-ink bg-brand-lime text-brand-ink md:hidden"
+        >
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </nav>
 
       <AnimatePresence>
-        {mobileMenuOpen && (
+        {open && (
           <motion.div
-            key="mobile-menu"
-            className="md:hidden bg-brand-cream border-t border-brand-taupe/20 overflow-hidden"
             initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
+            animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
+            transition={{ duration: 0.25 }}
+            className="overflow-hidden border-t-2 border-brand-ink bg-brand-paper md:hidden"
           >
-            <div className="px-4 py-3 space-y-3">
-              {NAV_ITEMS.map((item, idx) => (
-                <motion.button
+            <div className="wrap flex flex-col gap-1 py-3">
+              {NAV_ITEMS.map((item) => (
+                <button
                   key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className="block w-full text-left py-2 text-brand-text-muted hover:text-brand-taupe"
-                  initial={{ opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -12 }}
-                  transition={{ duration: 0.25, delay: 0.08 + idx * 0.05 }}
+                  type="button"
+                  onClick={() => go(item.id)}
+                  className="min-h-11 text-left text-lg font-medium text-brand-ink"
                 >
                   {item.label}
-                </motion.button>
+                </button>
               ))}
+              <button
+                type="button"
+                onClick={() => go('contato')}
+                className="mt-2 min-h-11 rounded-full bg-brand-magenta px-6 font-bold text-brand-paper"
+              >
+                Vamos conversar
+              </button>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </header>
   );
 }

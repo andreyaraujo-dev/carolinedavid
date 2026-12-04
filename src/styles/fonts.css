@@ -1,14 +1,39 @@
-@import url('https://fonts.googleapis.com/css2?family=Kalnia:wght@300;400;500;600&family=Quicksand:wght@300;400;500;600&display=swap');
+/*
+ * Tipografia da identidade: Mograph (display) + Space Grotesk (texto).
+ * Mograph não está no Google Fonts. Gabarito é a substituta geométrica mais
+ * próxima do logotipo. Para usar a Mograph de verdade, coloque os arquivos em
+ * public/fonts/ e declare o @font-face abaixo — o resto do site já aponta para
+ * var(--font-display).
+ *
+ * @font-face {
+ *   font-family: 'Mograph';
+ *   src: url('/fonts/Mograph.woff2') format('woff2');
+ *   font-weight: 400 900;
+ *   font-display: swap;
+ * }
+ */
+@import url('https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap');
 
 :root {
-  --font-heading: 'Kalnia', serif;
-  --font-body: 'Quicksand', sans-serif;
+  --font-display: 'Mograph', 'Gabarito', 'Space Grotesk', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  --font-heading: var(--font-display);
 
-  --brand-sage: #999B85;
-  --brand-blush: #F0D9D1;
-  --brand-taupe: #B69D8F;
-  --brand-taupe-dark: #A38A7C;
-  --brand-cream: #F4EFEC;
-  --brand-text: #6E6A60;
-  --brand-text-muted: #8A8578;
+  /* Paleta da identidade visual */
+  --brand-magenta: #cd0b6a;
+  --brand-lime: #dbe585;
+  --brand-orange: #ef512c;
+  --brand-pink: #f3c1da;
+
+  /* Neutros de apoio */
+  --brand-ink: #140a10;
+  --brand-paper: #fffcf4;
+  --brand-text: #3a2a32;
+  --brand-text-muted: #6a555e;
+  --brand-on-dark: #c9b9c1;
+  --brand-on-dark-muted: #8d7b84;
+  --brand-line-dark: #4a3640;
+  --brand-on-magenta: #fbe3ef;
+  --brand-on-orange: #fff0eb;
 }

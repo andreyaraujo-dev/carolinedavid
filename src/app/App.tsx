@@ -1,37 +1,38 @@
-import { useScroll, useTransform } from "motion/react";
-import "../styles/fonts.css";
-import { Navigation } from "./components/Navigation";
-import { Hero } from "./components/Hero";
-import { Services } from "./components/Services";
-import { Approach } from "./components/Approach";
-import { Portfolio } from "./components/Portfolio";
-import { Contact } from "./components/Contact";
-import { Footer } from "./components/Footer";
+import { useEffect } from 'react';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router';
+import { Home } from './pages/Home';
+import { CasePage } from './pages/CasePage';
+
+/**
+ * Ao trocar de rota, volta ao topo. Se a URL trouxer um hash (ex.: /#trabalhos),
+ * rola até a seção correspondente.
+ */
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const el = document.getElementById(hash.slice(1));
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+
+  return null;
+}
 
 export default function App() {
-  const { scrollYProgress } = useScroll();
-  const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.2], [1, 0.95]);
-
-  const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
-    <div
-      className="min-h-screen bg-brand-cream relative overflow-hidden"
-    >
-      <Navigation />
-      <Hero
-        opacity={opacity}
-        scale={scale}
-        onContactClick={() => scrollToSection("contato")}
-      />
-      <Services />
-      <Approach />
-      <Portfolio />
-      <Contact />
-      <Footer />
-    </div>
+    <BrowserRouter>
+      <ScrollManager />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/case/:id" element={<CasePage />} />
+        <Route path="*" element={<Home />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
