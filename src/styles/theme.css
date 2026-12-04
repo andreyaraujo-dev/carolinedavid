@@ -2,8 +2,8 @@
 
 :root {
   --font-size: 16px;
-  --background: #ffffff;
-  --foreground: oklch(0.145 0 0);
+  --background: var(--brand-paper);
+  --foreground: var(--brand-ink);
   --card: #ffffff;
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -118,14 +118,25 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --color-brand-sage: var(--brand-sage);
-  --color-brand-blush: var(--brand-blush);
-  --color-brand-taupe: var(--brand-taupe);
-  --color-brand-taupe-dark: var(--brand-taupe-dark);
-  --color-brand-cream: var(--brand-cream);
+  --color-brand-magenta: var(--brand-magenta);
+  --color-brand-lime: var(--brand-lime);
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-pink: var(--brand-pink);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-paper: var(--brand-paper);
   --color-brand-text: var(--brand-text);
   --color-brand-text-muted: var(--brand-text-muted);
+  --color-brand-on-dark: var(--brand-on-dark);
+  --color-brand-on-dark-muted: var(--brand-on-dark-muted);
+  --color-brand-line-dark: var(--brand-line-dark);
+  --color-brand-on-magenta: var(--brand-on-magenta);
+  --color-brand-on-orange: var(--brand-on-orange);
 
+  /*
+   * `--font-display` não entra aqui de propósito: o Tailwind geraria um
+   * utilitário `.font-display` em @layer utilities, colidindo com a classe
+   * de mesmo nome em brand.css e vencendo dela no font-family.
+   */
   --font-heading: var(--font-heading);
   --font-body: var(--font-body);
 }
