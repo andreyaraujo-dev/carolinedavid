@@ -21,13 +21,17 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       if (e.key === 'Escape') onClose();
     };
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    // O overflow que a viewport obedece e o do elemento raiz, nao o do body:
+    // com `html { height: 100% }` o body nao e o scroller, e travar o body
+    // nao impediria o fundo de rolar atras do modal.
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    root.style.overflow = 'hidden';
     document.addEventListener('keydown', onKey);
     closeRef.current?.focus();
 
     return () => {
-      document.body.style.overflow = previousOverflow;
+      root.style.overflow = previousOverflow;
       document.removeEventListener('keydown', onKey);
     };
   }, [project, onClose]);

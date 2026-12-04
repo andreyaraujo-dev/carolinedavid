@@ -17,6 +17,8 @@ function StackedCard({
 }) {
   const [cover, second] = project.shots;
 
+  if (!cover) return null;
+
   return (
     <button
       type="button"

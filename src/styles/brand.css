@@ -25,13 +25,21 @@
 }
 
 @layer utilities {
-  /* Faixa com texto rolando infinitamente */
+  /*
+   * Faixa com texto rolando infinitamente. O espaçamento fica no padding de
+   * cada cópia, não num `gap`: com duas cópias de largura idêntica, -50% cai
+   * exatamente onde a primeira começou. Um `gap` entraria na largura total e
+   * deixaria metade dele sobrando a cada volta.
+   */
   .marquee-track {
     display: flex;
-    gap: 1.75rem;
     white-space: nowrap;
     width: max-content;
     animation: brand-marquee 26s linear infinite;
+  }
+
+  .marquee-track > * {
+    padding-inline-end: 1.75rem;
   }
 
   @keyframes brand-marquee {

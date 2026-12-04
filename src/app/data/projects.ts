@@ -237,5 +237,7 @@ export const countLabel = (p: Project) =>
 export const areaCount = (area: Area) => {
   const pieces = area.projects.reduce((sum, p) => sum + p.shots.length, 0);
   const projects = area.projects.length;
-  return `${projects} ${projects === 1 ? 'projeto' : 'projetos'} · ${pieces} peças`;
+  return `${projects} ${projects === 1 ? 'projeto' : 'projetos'} · ${pieces} ${
+    pieces === 1 ? 'peça' : 'peças'
+  }`;
 };

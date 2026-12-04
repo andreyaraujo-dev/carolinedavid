@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { MotionConfig } from 'motion/react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router';
 import { Home } from './pages/Home';
 import { CasePage } from './pages/CasePage';
@@ -27,12 +28,19 @@ function ScrollManager() {
 export default function App() {
   return (
     <BrowserRouter>
-      <ScrollManager />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/case/:id" element={<CasePage />} />
-        <Route path="*" element={<Home />} />
-      </Routes>
+      {/*
+        O Motion não reduz movimento sozinho: o padrão da biblioteca é
+        `reducedMotion: 'never'`. Com "user", toda animação de transform
+        (parallax, reveals, entrada do modal) obedece à preferência do sistema.
+      */}
+      <MotionConfig reducedMotion="user">
+        <ScrollManager />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/case/:id" element={<CasePage />} />
+          <Route path="*" element={<Home />} />
+        </Routes>
+      </MotionConfig>
     </BrowserRouter>
   );
 }

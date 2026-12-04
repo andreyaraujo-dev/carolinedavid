@@ -5,8 +5,18 @@ interface BrandIdentitiesProps {
   onOpen: (project: Project) => void;
 }
 
+type CardTheme = { bg: string; title: string; body: string; cta: string };
+
+/** Usado por qualquer identidade que ainda não tenha tema próprio aqui. */
+const DEFAULT_THEME: CardTheme = {
+  bg: 'bg-brand-paper',
+  title: 'text-brand-ink',
+  body: 'text-brand-text',
+  cta: 'text-brand-magenta',
+};
+
 /** Cada marca alterna o lado da imagem principal, para a sequência não virar lista. */
-const CARD_THEME: Record<string, { bg: string; title: string; body: string; cta: string }> = {
+const CARD_THEME: Record<string, CardTheme> = {
   aurea: {
     bg: 'bg-brand-paper',
     title: 'text-brand-ink',
@@ -44,9 +54,12 @@ export function BrandIdentities({ onOpen }: BrandIdentitiesProps) {
         </Reveal>
 
         {IDENTITIES.map((project, index) => {
-          const theme = CARD_THEME[project.id];
+          const theme = CARD_THEME[project.id] ?? DEFAULT_THEME;
           const reversed = index % 2 === 1;
           const [cover, ...rest] = project.shots;
+
+          // Sem nenhuma imagem não há card para montar.
+          if (!cover) return null;
 
           return (
             <Reveal key={project.id} delay={0.05}>

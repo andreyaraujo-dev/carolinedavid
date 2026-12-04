@@ -16,7 +16,8 @@ export function CasePage() {
 
   const c = project.caseStudy;
   const [cover, ...applications] = project.shots;
-  const others = IDENTITIES.filter((p) => p.id !== project.id);
+  // Um projeto sem imagem não tem card para mostrar aqui.
+  const others = IDENTITIES.filter((p) => p.id !== project.id && p.shots.length > 0);
   const wa = whatsappUrl();
 
   return (
@@ -96,11 +97,13 @@ export function CasePage() {
           </div>
         </section>
 
-        <img
-          src={cover.src}
-          alt={cover.alt}
-          className="h-[320px] w-full border-b-2 border-brand-ink object-cover md:h-[600px]"
-        />
+        {cover && (
+          <img
+            src={cover.src}
+            alt={cover.alt}
+            className="h-[320px] w-full border-b-2 border-brand-ink object-cover md:h-[600px]"
+          />
+        )}
 
         {/* Desafio, solução e paleta */}
         <section className="bg-brand-paper py-16 md:py-22">
@@ -186,8 +189,8 @@ export function CasePage() {
                 >
                   <div className="h-60 overflow-hidden">
                     <img
-                      src={other.shots[0].src}
-                      alt={other.shots[0].alt}
+                      src={other.shots[0]!.src}
+                      alt={other.shots[0]!.alt}
                       loading="lazy"
                       className="card-zoom h-full w-full object-cover"
                     />

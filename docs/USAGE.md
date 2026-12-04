@@ -38,7 +38,8 @@ Os projetos ficam em [`src/app/data/projects.ts`](../src/app/data/projects.ts). 
 1. Coloque as imagens em `public/<pasta-do-projeto>/`, numeradas a partir de `1.png`.
 2. Crie ou edite o `Project` correspondente. Para pastas numeradas sequencialmente, use o helper `shots('pasta', quantidade, 'descrição')`, que já gera o `alt` de cada peça.
 3. Inclua o projeto em `IDENTITIES` (identidades visuais) ou no array `projects` de uma das entradas de `AREAS` (social media).
-4. Para identidades visuais, preencha também `caseStudy` — é ele que habilita a página `/case/:id` e o botão "Ver case completo". O campo `year` é opcional: enquanto estiver vazio, o ano simplesmente não aparece.
+4. Opcionalmente, dê à identidade um tema de card em `CARD_THEME`, dentro de [`BrandIdentities/index.tsx`](../src/app/components/BrandIdentities/index.tsx). Sem entrada no mapa, o card usa o tema claro padrão.
+5. Para identidades visuais, preencha também `caseStudy` — é ele que habilita a página `/case/:id` e o botão "Ver case completo". O campo `year` é opcional: enquanto estiver vazio, o ano simplesmente não aparece.
 
 Na página de case, a primeira imagem de `shots` vira a capa e as demais entram em "Aplicações".
 

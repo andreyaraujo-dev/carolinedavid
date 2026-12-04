@@ -11,7 +11,8 @@ interface RevealProps {
 
 /**
  * Sobe e revela o conteúdo quando ele entra na viewport, uma única vez.
- * Respeita `prefers-reduced-motion` através do próprio Motion.
+ * `prefers-reduced-motion` é respeitado pelo <MotionConfig reducedMotion="user">
+ * declarado em App.tsx — o Motion não faz isso por conta própria.
  */
 export function Reveal({ children, delay = 0, className, as = 'div' }: RevealProps) {
   const Tag = motion[as];

@@ -132,7 +132,11 @@
   --color-brand-on-magenta: var(--brand-on-magenta);
   --color-brand-on-orange: var(--brand-on-orange);
 
-  --font-display: var(--font-display);
+  /*
+   * `--font-display` não entra aqui de propósito: o Tailwind geraria um
+   * utilitário `.font-display` em @layer utilities, colidindo com a classe
+   * de mesmo nome em brand.css e vencendo dela no font-family.
+   */
   --font-heading: var(--font-heading);
   --font-body: var(--font-body);
 }
