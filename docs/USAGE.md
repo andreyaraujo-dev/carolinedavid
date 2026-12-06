@@ -35,7 +35,7 @@ Enquanto `WHATSAPP_NUMBER` estiver vazio, os botões de WhatsApp não aparecem e
 
 Os projetos ficam em [`src/app/data/projects.ts`](../src/app/data/projects.ts). Cada um descreve nome, rótulo, textos, imagens e as cores do cabeçalho do modal.
 
-1. Coloque as imagens em `public/<pasta-do-projeto>/`, numeradas a partir de `1.png`.
+1. Coloque as imagens em `public/<pasta-do-projeto>/`, numeradas a partir de `1.webp`.
 2. Crie ou edite o `Project` correspondente. Para pastas numeradas sequencialmente, use o helper `shots('pasta', quantidade, 'descrição')`, que já gera o `alt` de cada peça.
 3. Inclua o projeto em `IDENTITIES` (identidades visuais) ou no array `projects` de uma das entradas de `AREAS` (social media).
 4. Opcionalmente, dê à identidade um tema de card em `CARD_THEME`, dentro de [`BrandIdentities/index.tsx`](../src/app/components/BrandIdentities/index.tsx). Sem entrada no mapa, o card usa o tema claro padrão.
@@ -53,7 +53,7 @@ Estão em [`src/styles/fonts.css`](../src/styles/fonts.css). Para usar a Mograph
 
 ## Imagens
 
-As imagens em `public/aurea`, `public/docie`, `public/noma` e `public/acamps` vieram direto dos originais e não foram comprimidas. Antes de publicar, vale passar por um otimizador (Squoosh, `sharp`, `imagemin`) e, de preferência, converter para WebP — hoje a pasta `public/` tem cerca de 41 MB.
+As imagens dos projetos são WebP, redimensionadas para no máximo 1600 px no maior lado e salvas com qualidade 80 — a pasta `public/` tem cerca de 10 MB. Ao adicionar peças novas, repita esse tratamento (Squoosh, `sharp` ou `imagemin`) antes de commitar: os originais dos mockups costumam ter dezenas de MB cada.
 
 ## Build
 

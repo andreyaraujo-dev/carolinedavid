@@ -105,8 +105,8 @@ export function SocialMedia({ onOpen }: SocialMediaProps) {
             Social media
           </h2>
           <p className="max-w-[32ch] text-[17px] leading-[1.55] text-brand-pink">
-            Cada setor fala uma língua. Agrupei os trabalhos pelo tipo de público que eles precisam
-            convencer.
+            Cada setor fala uma língua. Agrupei os trabalhos pelo tipo de público com quem eles
+            conversam.
           </p>
         </Reveal>
 

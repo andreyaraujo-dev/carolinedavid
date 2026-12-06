@@ -42,7 +42,7 @@ export type Project = {
 
 const shots = (dir: string, count: number, alt: string): Shot[] =>
   Array.from({ length: count }, (_, i) => ({
-    src: `/${dir}/${i + 1}.png`,
+    src: `/${dir}/${i + 1}.webp`,
     alt: `${alt} — peça ${i + 1}`,
   }));
 
@@ -55,28 +55,42 @@ export const AUREA: Project = {
   name: 'Aurea Acessórios',
   tag: 'Identidade visual',
   teaser:
-    'Semijoias. Um monograma entrelaçado e uma paleta terrosa para sustentar a promessa de peça durável, não de bijuteria.',
+    'Joias e semijoias. Um monograma em linha contínua e uma paleta terrosa, para a marca ter o mesmo acabamento das peças.',
   blurb:
-    'Semijoias. Monograma entrelaçado, serifa de contraste alto e paleta terrosa para sustentar a promessa de peça durável. A marca aparece em etiqueta, caixa e cartão-presente sem perder a leveza.',
+    'Joias e semijoias. O monograma une o A e o U numa linha contínua, com uma estrela no lugar da haste — um detalhe que funciona sozinho em etiquetas, sacolas e fachada. A paleta terrosa de bronze e areia acompanha a peça sem disputar atenção com ela.',
   shots: [
-    { src: '/aurea/1.png', alt: 'Logotipo Aurea Acessórios sobre foto de pulseiras' },
-    { src: '/aurea/2.png', alt: 'Variação do logotipo Aurea Acessórios' },
-    { src: '/aurea/3.png', alt: 'Caixa e cartão-presente da Aurea Acessórios' },
+    {
+      src: '/aurea/1.webp',
+      alt: 'Placa luminosa com o logotipo Aurea Acessórios na fachada',
+    },
+    { src: '/aurea/2.webp', alt: 'Monograma AU da Aurea sobre foto de colar' },
+    { src: '/aurea/3.webp', alt: 'Caixa e cartão-presente da Aurea Acessórios' },
+    { src: '/aurea/4.webp', alt: 'Sacola de algodão com o logotipo Aurea' },
+    { src: '/aurea/5.webp', alt: 'Sacola com a padronagem do monograma Aurea' },
+    { src: '/aurea/6.webp', alt: 'Sacola Aurea sobre poltrona de veludo' },
+    { src: '/aurea/7.webp', alt: 'Logotipo Aurea sobre foto de pulseiras' },
   ],
-  palette: ['#7A4B1E', '#C6A87C', '#EFE7DC'],
-  modalBg: '#EFE7DC',
-  modalFg: '#3A2410',
-  modalTagFg: '#7A4B1E',
+  palette: ['#7A553A', '#C2A68E', '#F3E9D7'],
+  modalBg: '#F3E9D7',
+  modalFg: '#3B2719',
+  modalTagFg: '#7A553A',
   caseStudy: {
-    lead: 'Semijoias que precisavam parecer joia de verdade, não bijuteria de quiosque.',
-    segment: 'Semijoias e acessórios',
-    deliverables: ['Logotipo e monograma', 'Paleta', 'Embalagem', 'Cartão-presente'],
+    lead: 'Semijoias que precisavam transmitir, já no primeiro contato, o mesmo cuidado das peças.',
+    segment: 'Joias e semijoias',
+    deliverables: [
+      'Logotipo e monograma',
+      'Paleta',
+      'Padronagem',
+      'Embalagem e cartão',
+      'Sacola',
+      'Fachada',
+    ],
     challenge:
-      'Semijoia tem um problema de percepção: a cliente precisa acreditar que a peça dura. A concorrência resolvia isso com rosa claro e letra fina, o que empurrava a marca justamente para o território da bijuteria barata.',
+      'Quem compra semijoia quer ter certeza de que a peça dura. A marca precisava passar essa confiança antes mesmo de a cliente tocar no produto — e, ao mesmo tempo, continuar leve e delicada como as peças.',
     solution:
-      'Um monograma que entrelaça as letras numa única linha contínua, em serifa de contraste alto, sobre uma paleta terrosa de bronze e areia. A marca assina a etiqueta, a caixa e o cartão sem competir com a peça que está dentro.',
+      'Um monograma que entrelaça as letras numa única linha contínua, em serifa de contraste alto, com uma estrela como assinatura. A paleta terrosa de bronze e areia dá acabamento à etiqueta, à caixa e ao cartão sem competir com a joia.',
     applicationNote:
-      'A embalagem é parte do produto: quem compra semijoia compra também o momento de abrir a caixa.',
+      'A embalagem faz parte da experiência: abrir a caixa também é parte do presente.',
   },
 };
 
@@ -85,29 +99,39 @@ export const DOCIE: Project = {
   name: 'Dociê Confeitaria',
   tag: 'Identidade visual · Embalagem',
   teaser:
-    'Confeitaria artesanal. Serifa alta com um coração escondido no acento, vermelho-cereja e creme — doce sem ser infantil.',
+    'Confeitaria artesanal. Serifa alta com um coração no acento, vermelho-cereja sobre creme: doce sem ser infantil.',
   blurb:
-    'Confeitaria artesanal. Serifa alta com um coração escondido no circunflexo do “ê” — o detalhe que as pessoas descobrem sozinhas e contam para alguém. Vermelho-cereja saturado contra creme, sem meio-termo.',
+    'Confeitaria artesanal. A serifa alta guarda um coração no circunflexo do “ê” — um detalhe que as pessoas descobrem com calma e gostam de mostrar. O “d” sozinho vira símbolo para adesivos, copos e foto de perfil, e o vermelho-cereja sobre creme e rosa dá presença à marca no balcão e no feed.',
   shots: [
-    { src: '/docie/1.png', alt: 'Logotipo Dociê sobre chantilly com cereja' },
-    { src: '/docie/2.png', alt: 'Aplicação da marca Dociê' },
-    { src: '/docie/3.png', alt: 'Sacola de papel com a marca Dociê' },
-    { src: '/docie/4.png', alt: 'Aplicação impressa da marca Dociê' },
+    { src: '/docie/1.webp', alt: 'Logotipo Dociê sobre chantilly com cereja' },
+    { src: '/docie/2.webp', alt: 'Logotipo Dociê aplicado no balcão da confeitaria' },
+    { src: '/docie/3.webp', alt: 'Placa da Dociê na fachada' },
+    { src: '/docie/4.webp', alt: 'Adesivos da Dociê sobre embalagem de papel' },
+    { src: '/docie/5.webp', alt: 'Copo de bebida gelada com a padronagem Dociê' },
+    { src: '/docie/6.webp', alt: 'Copos de papel com a marca Dociê' },
+    { src: '/docie/7.webp', alt: 'Sacola de papel da Dociê' },
   ],
-  palette: ['#E8432A', '#F3EDE1', '#9E1B1B'],
-  modalBg: '#EF512C',
-  modalFg: '#FFFCF4',
-  modalTagFg: '#FFE7DF',
+  palette: ['#E34328', '#FFDDE8', '#F6F3DB'],
+  modalBg: '#FFDDE8',
+  modalFg: '#5C1206',
+  modalTagFg: '#B52C17',
   caseStudy: {
-    lead: 'Confeitaria artesanal que queria parecer presente de loja boa, não doce de vitrine.',
+    lead: 'Uma confeitaria artesanal que queria ser lembrada pelo nome, não só pelo doce.',
     segment: 'Confeitaria artesanal',
-    deliverables: ['Logotipo', 'Paleta', 'Embalagem', 'Sacola'],
+    deliverables: [
+      'Logotipo e símbolo',
+      'Paleta',
+      'Padronagem',
+      'Embalagem e sacola',
+      'Copos e adesivos',
+      'Fachada',
+    ],
     challenge:
-      'Toda confeitaria artesanal da região usava letra cursiva, bege e um cupcake desenhado. A Dociê precisava ser reconhecível a três metros de distância — no balcão e no feed.',
+      'A Dociê vende no balcão e na rede social ao mesmo tempo. A marca precisava ser reconhecida de longe na vitrine e continuar legível num ícone de perfil, sem perder o ar artesanal que é o diferencial da casa.',
     solution:
-      'Uma serifa alta de contraste forte, com um coração escondido no circunflexo do “ê”: o detalhe que as pessoas descobrem sozinhas e contam para alguém. Vermelho-cereja saturado contra creme, sem meio-termo.',
+      'Uma serifa alta de contraste forte, com um coração escondido no circunflexo do “ê”. O “d” isolado funciona como símbolo nos pontos pequenos. Vermelho-cereja, creme e rosa formam uma paleta que se sustenta tanto no papel quanto na tela.',
     applicationNote:
-      'A embalagem carrega o logotipo em tamanho grande e nada mais. Quem sai com a sacola vira mídia andando.',
+      'Copo, sacola e adesivo levam a marca para fora da loja: cada pedido continua circulando depois da compra.',
   },
 };
 
@@ -116,27 +140,44 @@ export const NOMA: Project = {
   name: 'noma café',
   tag: 'Identidade visual',
   teaser:
-    'Cafeteria de bairro. Letras gordas e arredondadas em azul-sereno com um script manuscrito: acolhedor, nada rústico-genérico.',
+    'Cafeteria de bairro. Letras arredondadas em azul-sereno, script manuscrito e um grão de café: acolhedor e contemporâneo.',
   blurb:
-    'Cafeteria de bairro. Letras gordas e arredondadas em azul-sereno com um script manuscrito e um grão de café como símbolo. Acolhedor sem cair no rústico-genérico de toda cafeteria.',
+    'Cafeteria de bairro. Letras cheias e arredondadas em azul-sereno, atravessadas por um script manuscrito na palavra “café”, com o grão como símbolo. O azul ao lado do amarelo-manteiga e do marrom mantém o calor da marca e lhe dá um território visual próprio.',
   shots: [
-    { src: '/noma/1.png', alt: 'Logotipo noma café sobre balcão de cafeteria' },
-    { src: '/noma/2.png', alt: 'Variação da marca noma café' },
+    {
+      src: '/noma/1.webp',
+      alt: 'Logotipo noma café sobre fundo marrom, ao lado de uma xícara',
+    },
+    { src: '/noma/2.webp', alt: 'Logotipo noma café aplicado no salão da cafeteria' },
+    { src: '/noma/3.webp', alt: 'Fachada da noma café' },
+    { src: '/noma/4.webp', alt: 'Copos de papel com a padronagem da noma café' },
+    { src: '/noma/5.webp', alt: 'Copo noma café na máquina de espresso' },
+    { src: '/noma/6.webp', alt: 'Embalagem de café em grãos da noma' },
+    { src: '/noma/7.webp', alt: 'Papel personalizado da noma café sob um pão de canela' },
+    { src: '/noma/8.webp', alt: 'Camiseta de uniforme com a marca noma café' },
   ],
-  palette: ['#9FB6C4', '#F7E2A8', '#6B4A33'],
-  modalBg: '#9FB6C4',
-  modalFg: '#17262E',
-  modalTagFg: '#3C5665',
+  palette: ['#A2B5BB', '#FBE39D', '#522C1F', '#FAF6E9'],
+  modalBg: '#A2B5BB',
+  modalFg: '#522C1F',
+  modalTagFg: '#2E3F46',
   caseStudy: {
-    lead: 'Cafeteria de bairro disputando atenção com rede grande, sem virar mais uma de madeira e juta.',
+    lead: 'Uma cafeteria de bairro que queria ser acolhedora e contemporânea ao mesmo tempo.',
     segment: 'Cafeteria',
-    deliverables: ['Logotipo', 'Símbolo', 'Paleta', 'Aplicações'],
+    deliverables: [
+      'Logotipo',
+      'Símbolo',
+      'Paleta',
+      'Padronagem',
+      'Copos e embalagem',
+      'Fachada',
+      'Uniforme',
+    ],
     challenge:
-      'Cafeteria independente precisa parecer acolhedora e contemporânea ao mesmo tempo. O caminho fácil — marrom, madeira, juta e serifa rústica — é o mesmo de todas as outras, e some no meio delas.',
+      'Cafeteria independente precisa parecer próxima e atual na mesma medida. O repertório mais comum do segmento — madeira, juta e serifa rústica — já estava muito presente na região, e a noma queria um território visual só dela.',
     solution:
-      'Letras gordas e arredondadas em azul-sereno, atravessadas por um script manuscrito na palavra “café”. Dois grãos fazem as vezes de símbolo. A paleta fria contra o amarelo-manteiga tira a marca do clichê marrom sem perder o calor.',
+      'Letras cheias e arredondadas em azul-sereno, com um script manuscrito na palavra “café” e um grão fazendo as vezes de símbolo. A paleta fria ao lado do amarelo-manteiga e do marrom preserva o calor da marca e a torna reconhecível de longe.',
     applicationNote:
-      'A marca foi desenhada para funcionar grande na fachada e pequena no copo, que é onde ela circula.',
+      'A marca foi desenhada para funcionar grande na fachada e pequena no copo, que é por onde ela mais circula.',
   },
 };
 
@@ -150,9 +191,9 @@ export const VIVA: Project = {
   id: 'viva',
   name: 'Viva Centro Optométrico',
   tag: 'Social media · Saúde e cuidado',
-  teaser: 'Confiança clínica sem frieza.',
+  teaser: 'Saúde ocular explicada com calma.',
   blurb:
-    'Posts, carrosséis e stories para fortalecer a presença digital da clínica. O conteúdo informa sobre saúde ocular transmitindo confiança e profissionalismo, sem parecer frio.',
+    'Posts, carrosséis e stories para fortalecer a presença digital da clínica. Cada peça parte de uma situação do dia a dia — dirigir à noite, ler o cardápio, passar horas na tela — e leva a informação de saúde ocular de forma clara e acolhedora.',
   shots: shots('clinica-viva', 6, 'Post do Viva Centro Optométrico'),
   modalBg: '#DBE585',
   modalFg: '#140A10',
@@ -163,10 +204,10 @@ export const DOUTOR_LENTES: Project = {
   id: 'doutor-lentes',
   name: 'Doutor Lentes',
   tag: 'Social media · Saúde e cuidado',
-  teaser: 'Lentes de contato explicadas sem jargão.',
+  teaser: 'Cuidados com lentes de contato, sem jargão.',
   blurb:
-    'Campanhas promocionais, conteúdos educativos e materiais de engajamento. O objetivo era comunicar os benefícios das lentes de contato de forma clara, moderna e acessível.',
-  shots: shots('doutor-lentes', 5, 'Post do Doutor Lentes'),
+    'Campanhas promocionais, conteúdos educativos e materiais de engajamento. A linha editorial responde às dúvidas mais comuns de quem usa lentes — prazo de troca, higiene, mitos — numa linguagem direta e fácil de lembrar.',
+  shots: shots('doutor-lentes', 6, 'Post do Doutor Lentes'),
   modalBg: '#DBE585',
   modalFg: '#140A10',
   modalTagFg: '#4A5214',
@@ -176,10 +217,10 @@ export const LIVIA: Project = {
   id: 'livia-meneses',
   name: 'Livia Meneses · Nutri',
   tag: 'Social media · Saúde e cuidado',
-  teaser: 'Nutrição próxima, sem culpa.',
+  teaser: 'Nutrição no tom de quem conversa.',
   blurb:
-    'Presença digital acolhedora e profissional. Conteúdos informativos sobre nutrição, posts educativos e materiais visuais alinhados à identidade pessoal da profissional.',
-  shots: shots('livia-meneses', 5, 'Post da Livia Meneses, nutricionista'),
+    'Presença digital acolhedora e profissional. Conteúdos informativos sobre nutrição, posts educativos e materiais visuais alinhados à identidade pessoal da profissional, com um tom leve que aproxima sem abrir mão do rigor técnico.',
+  shots: shots('livia-meneses', 6, 'Post da Livia Meneses, nutricionista'),
   modalBg: '#F3C1DA',
   modalFg: '#140A10',
   modalTagFg: '#8A2457',
@@ -190,10 +231,10 @@ export const ACAMPS: Project = {
   name: "Acamp's",
   tag: 'Social media · Comunidade e eventos',
   teaser:
-    'Campanha de inscrições para um acampamento jovem: convite, quebra de objeção e contagem regressiva.',
+    'Campanha de inscrições para um acampamento jovem: convite, respostas às dúvidas e contagem regressiva.',
   blurb:
-    'Campanha de inscrições para um acampamento jovem. Cada peça resolve uma etapa: o convite, a quebra da objeção “mas eu não conheço ninguém” e a contagem regressiva. Cor saturada, colagem e tipografia enorme.',
-  shots: shots('acamps', 5, "Post do Acamp's"),
+    'Campanha de inscrições para um acampamento jovem. Cada peça cuida de uma etapa: o convite, as dúvidas mais comuns — “e se eu não conhecer ninguém?” —, os depoimentos de quem já foi e a contagem regressiva. Cor saturada, colagem e tipografia grande para segurar a atenção no feed.',
+  shots: shots('acamps', 7, "Post do Acamp's"),
   modalBg: '#EF512C',
   modalFg: '#FFFCF4',
   modalTagFg: '#FFE7DF',
@@ -213,7 +254,7 @@ export const AREAS: Area[] = [
     label: 'Área 01',
     title: 'Saúde e cuidado',
     description:
-      'Clínicas e profissionais de saúde. O trabalho aqui é equilibrar autoridade técnica e acolhimento: informação correta que não assusta.',
+      'Clínicas e profissionais de saúde. O trabalho aqui é equilibrar autoridade técnica e acolhimento: informação correta, dita de um jeito que convida a cuidar de si.',
     projects: [VIVA, DOUTOR_LENTES, LIVIA],
   },
   {
@@ -221,7 +262,7 @@ export const AREAS: Area[] = [
     label: 'Área 02',
     title: 'Comunidade e eventos',
     description:
-      'Público jovem, feed disputado. Aqui a peça precisa gritar primeiro e explicar depois: cor saturada, colagem e tipografia enorme.',
+      'Público jovem, feed disputado. Aqui a peça precisa chamar atenção em um segundo e explicar no seguinte: cor saturada, colagem e tipografia grande.',
     projects: [ACAMPS],
   },
 ];
