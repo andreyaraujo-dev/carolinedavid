@@ -25,7 +25,7 @@ export function Hero({ onContactClick, onWorkClick }: HeroProps) {
           transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
         >
           <p className="mb-7 text-[13px] font-bold uppercase tracking-[0.22em] text-brand-magenta">
-            Caroline David · Designer Gráfica
+            Caroline David · Designer
           </p>
 
           <h1 className="font-display text-[clamp(3rem,9vw,6rem)] text-brand-ink">
